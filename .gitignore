@@ -8,3 +8,5 @@ playwright-report
 shoot*.mjs
 
 AGENTS.md
+.vercel
+.env*
