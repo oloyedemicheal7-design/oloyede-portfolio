@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Briefcase,
   Command as CommandIcon,
+  MessageSquare,
   Copy,
   Download,
   FileText,
@@ -40,7 +41,7 @@ interface Item {
 const groupOrder: Group[] = ["Navigate", "Projects", "Actions"];
 
 export function CommandMenu() {
-  const { commandOpen, setCommandOpen, copyEmail, showToast } = useUI();
+  const { commandOpen, setCommandOpen, copyEmail, showToast, setRecruiterOpen, setAssistantOpen } = useUI();
   const { theme, toggleTheme } = useTheme();
   const { scrollTo } = useSmoothScroll();
   const router = useRouter();
@@ -101,6 +102,30 @@ export function CommandMenu() {
     }));
 
     const actionItems: Item[] = [
+      {
+        id: "action-recruiter",
+        label: "Recruiter mode",
+        group: "Actions",
+        hint: "60-second summary",
+        icon: <Briefcase size={15} />,
+        keywords: "recruiter hiring summary cv roles achievements",
+        perform: () => {
+          setRecruiterOpen(true);
+          close();
+        },
+      },
+      {
+        id: "action-assistant",
+        label: "Ask my portfolio",
+        group: "Actions",
+        hint: "CV + case studies only",
+        icon: <MessageSquare size={15} />,
+        keywords: "ask assistant questions chat experience projects",
+        perform: () => {
+          setAssistantOpen(true);
+          close();
+        },
+      },
       {
         id: "action-all-work",
         label: "Browse all work",

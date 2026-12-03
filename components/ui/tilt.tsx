@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useSpring } from "motion/react";
-import { useRef, type ReactNode } from "react";
+import { useRef, type HTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function Tilt({
@@ -9,12 +9,13 @@ export function Tilt({
   className,
   innerClassName,
   max = 5,
+  ...props
 }: {
   children: ReactNode;
   className?: string;
   innerClassName?: string;
   max?: number;
-}) {
+} & HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const rx = useSpring(0, { stiffness: 180, damping: 24, mass: 0.6 });
@@ -45,6 +46,7 @@ export function Tilt({
       onMouseEnter={() => scale.set(1.005)}
       onMouseLeave={reset}
       style={{ perspective: 1100 }}
+      {...props}
     >
       <motion.div
         className={cn("tilt-inner", innerClassName)}

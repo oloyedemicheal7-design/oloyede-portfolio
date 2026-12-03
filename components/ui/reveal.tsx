@@ -91,7 +91,8 @@ export function WordsReveal({
   if (reduce) return <span className={className}>{text}</span>;
 
   return (
-    <span className={cn("inline", className)} aria-label={text}>
+    <span className={cn("inline", className)}>
+      <span className="sr-only">{text}</span>
       {words.map((word, index) => (
         <span
           key={`${word}-${index}`}

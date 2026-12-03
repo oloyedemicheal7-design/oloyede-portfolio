@@ -1,6 +1,6 @@
 # Oloyede Micheal — Portfolio
 
-An editorial, motion-led portfolio for **Oloyede Micheal**, Product Designer and AI Product Engineer.
+An editorial, motion-led portfolio for **Oloyede Micheal**, Product Designer and AI Product Engineer. Includes a 60-second Recruiter Mode, a grounded portfolio assistant, interactive project reconstructions and a Think / Design / Build workbench.
 
 Built with Next.js App Router, TypeScript, Tailwind CSS v4, Motion for React, Lenis and Geist + Instrument Serif. The experience is intentionally custom: Liquid Glass navigation, a sub-two-second opening sequence, editorial case studies, The Lab, an interactive résumé viewer and a keyboard-native command menu.
 
@@ -29,6 +29,7 @@ npm run start       # serve the production build
 | `/work/[slug]` | Editorial case study with sticky TOC, reading progress, galleries and lightboxes |
 | `/lab` | Experiments, prototypes and products in progress, with honest status labels |
 | `/resume` | Custom résumé viewer with page navigation, zoom and download |
+| `/recruiter` | 60-second recruiter summary with verified work, achievements and CV |
 | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` | SEO and PWA metadata |
 
 The old `/projects` routes redirect to `/work`.
@@ -50,6 +51,15 @@ Client names that are not in the CV (for example, specific banks behind the HR a
 - `scripts/make-assets.mjs` — regenerates the Hideout brand cover and OG image
 
 Live project screenshots were captured from the supplied URLs where accessible. Recovera and WhatsApp AI Agent screenshots come from their existing local prototypes.
+
+## New interaction layer
+
+- **Recruiter Mode** — a global modal (and `/recruiter` page) with a 60-second snapshot, three strongest verified projects, achievements, CV actions and contact details.
+- **Ask my portfolio** — a deterministic assistant that answers only from `lib/assistant.ts`, the CV, case studies and Lab status. It says when no verified answer exists.
+- **Interactive project demos** — miniature approval, lending and ITSM interactions embedded in three case studies.
+- **Practice workbench** — an interactive Think / Design / Build stage on the homepage.
+- **Shared-element route transitions** — project cards morph into the case-study cover before revealing the page.
+- **Enhanced galleries** — perspective tilt, lightbox thumbnails, keyboard navigation and touch swipe.
 
 ## Design system
 

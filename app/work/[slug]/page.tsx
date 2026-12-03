@@ -23,6 +23,9 @@ import { Reveal, WordsReveal } from "@/components/ui/reveal";
 import { StatusPill } from "@/components/ui/status";
 import { Action } from "@/components/ui/action";
 import { ImageReveal } from "@/components/ui/image-reveal";
+import { ExecutiveSummary } from "@/components/sections/executive-summary";
+import { ProjectDemo } from "@/components/demo/project-demos";
+import { hasProjectDemo } from "@/lib/demos";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://oloyede-portfolio.vercel.app";
 
@@ -212,7 +215,7 @@ function ProjectHero({ project, index }: { project: Project; index: number }) {
         </div>
       </div>
 
-      <ImageReveal className="relative mt-8 aspect-[16/9] overflow-hidden border border-[var(--line)] bg-[var(--bg-deep)] md:aspect-[16/8.4]">
+      <ImageReveal transitionCover className="relative mt-8 aspect-[16/9] overflow-hidden border border-[var(--line)] bg-[var(--bg-deep)] md:aspect-[16/8.4]">
         <Image
           src={project.cover}
           alt={project.coverAlt}
@@ -286,6 +289,8 @@ export default async function CaseStudyPage({
       <ProjectHero project={project} index={index} />
 
       <div className="container-x">
+        <ExecutiveSummary project={project} />
+        {hasProjectDemo(project.slug) && <ProjectDemo slug={project.slug} />}
         <MobileTOC
           sections={project.sections.map((section) => ({ id: section.id, label: section.label }))}
         />

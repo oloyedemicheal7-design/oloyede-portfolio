@@ -57,8 +57,8 @@ export function ContactSection() {
             <Reveal delay={0.12}>
               <p className="mt-8 max-w-xl text-pretty text-[15px] leading-[1.75] text-[var(--ink-soft)]">
                 I&apos;m open to senior product design roles, AI product work and collaborations
-                with teams building ambitious things across fintech, enterprise and beyond. If
-                the problem is complex and the standard is high, I&apos;d like to hear about it.
+                on ambitious products. If the problem is complex and the standard is high,
+                I&apos;d like to hear about it.
               </p>
             </Reveal>
 

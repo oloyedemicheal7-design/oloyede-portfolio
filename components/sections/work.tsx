@@ -8,6 +8,7 @@ import { ProjectIndex } from "@/components/ui/project-index";
 import { StatusPill } from "@/components/ui/status";
 import { TransitionLink } from "@/components/ui/transition-link";
 import { ImageReveal } from "@/components/ui/image-reveal";
+import { hasProjectDemo } from "@/lib/demos";
 import { cn } from "@/lib/utils";
 
 function CaseLink({ project, className }: { project: Project; className?: string }) {
@@ -68,7 +69,7 @@ function Meta({ project }: { project: Project }) {
 function Skills({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap gap-1.5">
-      {project.skills.slice(0, 4).map((skill) => (
+      {project.skills.slice(0, 3).map((skill) => (
         <span
           key={skill}
           className="rounded-full border border-[var(--line)] bg-[var(--bg-elev)]/60 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-[var(--muted)]"
@@ -76,6 +77,11 @@ function Skills({ project }: { project: Project }) {
           {skill}
         </span>
       ))}
+      {hasProjectDemo(project.slug) && (
+        <span className="rounded-full border border-[var(--accent)]/30 bg-[var(--accent-wash)] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-[var(--accent-ink)]">
+          Interactive demo
+        </span>
+      )}
     </div>
   );
 }
@@ -155,17 +161,13 @@ function Feature({
                   </span>
                 )}
               </h3>
-              <p className="mt-4 max-w-xl text-pretty text-[14px] leading-relaxed text-[var(--ink-soft)] md:text-[15px]">
+              <p className="mt-4 line-clamp-2 max-w-xl text-pretty text-[14px] leading-relaxed text-[var(--ink-soft)] md:text-[15px]">
                 {project.summary}
               </p>
             </div>
 
             <div className={cn("flex flex-col gap-5", wide && "lg:col-span-5")}>
               <Meta project={project} />
-              <div>
-                <span className="label mb-1.5 block">The problem</span>
-                <p className="text-[12.5px] leading-relaxed text-[var(--ink-soft)]">{project.problem}</p>
-              </div>
               <Skills project={project} />
               <div className="flex items-center justify-between gap-3 border-t border-[var(--line)] pt-4">
                 <span className="inline-flex items-center gap-2 text-[12px] font-medium text-[var(--ink)]">
@@ -197,7 +199,7 @@ export function WorkSection() {
               Products that had to <span className="serif text-[var(--muted)]">work</span> in the real world.
             </>
           }
-          description="Six years of fintech, enterprise and AI product work. Not concepts — systems people use to move money, hire teams and run operations."
+          description="Six years of fintech, enterprise and AI product work. Real systems, shipped."
           action={
             <Action href="/work" variant="outline" arrow="right" magnetic={false} className="mt-1">
               All projects

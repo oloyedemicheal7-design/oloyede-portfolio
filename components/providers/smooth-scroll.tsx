@@ -22,7 +22,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const compact = window.matchMedia("(max-width: 1023px)").matches;
+    if (reduce || coarse || compact) return;
 
     const lenis = new Lenis({
       duration: 1.05,

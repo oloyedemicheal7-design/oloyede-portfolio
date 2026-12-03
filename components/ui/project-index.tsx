@@ -54,8 +54,8 @@ export function ProjectIndex({
             setVisible(true);
           }}
           onMouseLeave={() => setVisible(false)}
-          aria-label={`${project.title} — view case study`}
         >
+          <span className="sr-only">View case study. </span>
           <span className="index-label hidden lg:block">{String(index + 1).padStart(2, "0")}</span>
           <span className="min-w-0">
             <span className="block truncate text-[clamp(1rem,1.55vw,1.35rem)] font-medium tracking-[-0.03em] transition-colors group-hover:text-[var(--accent)]">

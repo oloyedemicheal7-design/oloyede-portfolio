@@ -11,6 +11,8 @@ import { Intro } from "@/components/site/intro";
 import { Cursor } from "@/components/site/cursor";
 import { Nav } from "@/components/site/nav";
 import { CommandMenu } from "@/components/site/command-menu";
+import { RecruiterMode } from "@/components/site/recruiter-mode";
+import { Assistant } from "@/components/site/assistant";
 import { Footer } from "@/components/site/footer";
 import { HashScroll } from "@/components/site/hash-scroll";
 import { profile } from "@/lib/data";
@@ -165,6 +167,8 @@ export default function RootLayout({
               <Cursor />
               <Nav />
               <CommandMenu />
+              <RecruiterMode />
+              <Assistant />
               <HashScroll />
               <main id="main">{children}</main>
               <Footer />

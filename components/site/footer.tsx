@@ -84,6 +84,14 @@ export function Footer() {
                   Résumé
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/recruiter"
+                  className="text-[13px] text-[var(--ink-soft)] transition-colors hover:text-[var(--accent)]"
+                >
+                  Recruiter mode
+                </Link>
+              </li>
             </ul>
           </div>
 

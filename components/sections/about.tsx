@@ -4,24 +4,13 @@ import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
 import {
   certifications,
   education,
-  principles,
   profile,
   skillGroups,
-  stats,
   tools,
 } from "@/lib/data";
 import { Action } from "@/components/ui/action";
 import { Reveal } from "@/components/ui/reveal";
 import { Parallax } from "@/components/ui/parallax";
-
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="border-t border-[var(--line)] pt-4">
-      <p className="text-[clamp(1.8rem,2.6vw,2.5rem)] font-medium tracking-[-0.05em]">{value}</p>
-      <p className="mt-1 max-w-[14rem] text-[11.5px] leading-relaxed text-[var(--muted)]">{label}</p>
-    </div>
-  );
-}
 
 export function AboutSection() {
   return (
@@ -116,63 +105,23 @@ export function AboutSection() {
               </h2>
             </Reveal>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="mt-8 max-w-2xl">
               <Reveal delay={0.08}>
                 <p className="text-[14.5px] leading-[1.75] text-[var(--ink-soft)]">
-                  I&apos;m Oloyede Micheal, a Product Designer and AI Product Engineer based in
-                  Lagos. I began in brand and visual design, then moved into product as I became
+                  I began in brand and visual design, then moved into product because I became
                   more interested in why a screen exists than how it looks.
                 </p>
                 <p className="mt-4 text-[14.5px] leading-[1.75] text-[var(--ink-soft)]">
                   At Sterling Bank and Bazara Tech I worked across lending, corporate banking,
                   ITSM, reporting and HR platforms — regulated systems where clarity is
-                  functional and a bad handoff has real consequences.
-                </p>
-              </Reveal>
-              <Reveal delay={0.14}>
-                <p className="text-[14.5px] leading-[1.75] text-[var(--ink-soft)]">
-                  That work pulled me into product management: writing PRDs, prioritising,
-                  sitting in UAT. Then into engineering: building working prototypes and shipping
-                  interfaces with Next.js, React and AI-assisted development.
+                  functional and a bad handoff has consequences.
                 </p>
                 <p className="mt-4 text-[14.5px] leading-[1.75] text-[var(--ink-soft)]">
-                  Today I work across all three. I can frame the problem, design the system and
-                  build the proof — which means fewer gaps between what was intended and what
-                  gets shipped.
+                  That work pulled me into product management — PRDs, prioritisation, UAT — and
+                  then into engineering: working prototypes and shipped interfaces with Next.js,
+                  React and AI-assisted development. Today I do all three.
                 </p>
               </Reveal>
-            </div>
-
-            <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-4">
-              {stats.map((stat, index) => (
-                <Reveal key={stat.label} delay={index * 0.05}>
-                  <Stat value={stat.value} label={stat.label} />
-                </Reveal>
-              ))}
-            </div>
-
-            <div className="mt-12">
-              <div className="mb-5 flex items-end justify-between gap-4">
-                <h3 className="text-[13px] font-medium">How I work</h3>
-                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--faint)]">
-                  A working philosophy
-                </span>
-              </div>
-              <div className="grid gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-3">
-                {principles.map((principle) => (
-                  <div key={principle.number} className="bg-[var(--bg)] p-5">
-                    <p className="font-mono text-[9px] tracking-[0.14em] text-[var(--accent)]">
-                      {principle.number}
-                    </p>
-                    <p className="mt-3 text-[13.5px] font-medium tracking-[-0.02em]">
-                      {principle.title}
-                    </p>
-                    <p className="mt-2 text-[11.5px] leading-relaxed text-[var(--muted)]">
-                      {principle.body}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
 
             <div className="mt-12 grid gap-10 border-t border-[var(--line)] pt-8 md:grid-cols-2">
@@ -183,7 +132,7 @@ export function AboutSection() {
                     <div key={group.title}>
                       <p className="mb-2 text-[12px] font-medium">{group.title}</p>
                       <div className="flex flex-wrap gap-1.5">
-                        {group.items.slice(0, 5).map((item) => (
+                        {group.items.slice(0, 4).map((item) => (
                           <span
                             key={item}
                             className="rounded-full border border-[var(--line)] px-2.5 py-1 text-[10.5px] text-[var(--muted)]"
@@ -225,21 +174,17 @@ export function AboutSection() {
               </div>
             </div>
 
-            <Reveal className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--line)] bg-[var(--bg-elev)] p-5">
-              <div>
-                <p className="text-[12px] font-medium">Beyond the work</p>
-                <p className="mt-1 max-w-md text-[11.5px] leading-relaxed text-[var(--muted)]">
-                  Most of my curiosity goes into AI products, interface craft and the space where
-                  design meets engineering. The Lab is where those questions become prototypes.
-                </p>
-              </div>
+            <Reveal className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-4">
+              <p className="text-[11px] leading-relaxed text-[var(--muted)]">
+                The Lab is where the same curiosity becomes prototypes.
+              </p>
               <Link
                 href="/lab"
-                className="group inline-flex items-center gap-2 text-[11.5px] font-medium transition-colors hover:text-[var(--accent)]"
+                className="group inline-flex items-center gap-2 text-[11px] font-medium transition-colors hover:text-[var(--accent)]"
               >
                 Visit the Lab
                 <ArrowUpRight
-                  size={13}
+                  size={12}
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
               </Link>

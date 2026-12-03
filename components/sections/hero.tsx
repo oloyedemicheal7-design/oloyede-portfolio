@@ -9,6 +9,7 @@ import { Action } from "@/components/ui/action";
 import { Availability } from "@/components/ui/status";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Tilt } from "@/components/ui/tilt";
+import { MagneticWord } from "@/components/ui/magnetic-word";
 import { useSmoothScroll } from "@/components/providers/smooth-scroll";
 import { formatTime } from "@/lib/utils";
 
@@ -16,8 +17,7 @@ function useIntroGate() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const seen = document.documentElement.classList.contains("intro-seen");
-    const timer = window.setTimeout(() => setReady(true), reduce ? 0 : seen ? 80 : 1760);
+    const timer = window.setTimeout(() => setReady(true), reduce ? 0 : 80);
     return () => window.clearTimeout(timer);
   }, []);
   return ready;
@@ -28,7 +28,7 @@ const lineVariants = {
   show: {
     y: "0%",
     opacity: 1,
-    transition: { duration: 1.05, ease: [0.16, 1, 0.3, 1] as const },
+    transition: { duration: 0.78, ease: [0.16, 1, 0.3, 1] as const },
   },
 };
 
@@ -53,6 +53,13 @@ export function Hero() {
     const rect = event.currentTarget.getBoundingClientRect();
     mx.set(((event.clientX - rect.left) / rect.width) * 100);
     my.set(((event.clientY - rect.top) / rect.height) * 100);
+  };
+
+  const onPortraitMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (reduce) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--glare-x", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+    event.currentTarget.style.setProperty("--glare-y", `${((event.clientY - rect.top) / rect.height) * 100}%`);
   };
 
   return (
@@ -94,15 +101,15 @@ export function Hero() {
           <div className="lg:col-span-8 xl:col-span-8">
             <h1
               id="hero-title"
+              aria-label={profile.hero}
               className="display text-[clamp(3.1rem,7.6vw,8.4rem)] leading-[0.87] tracking-[-0.065em]"
             >
-              <span className="sr-only">{profile.hero}</span>
               <motion.span
                 aria-hidden
                 className="block overflow-hidden pb-[0.03em]"
                 initial="hidden"
                 animate={ready ? "show" : "hidden"}
-                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.12 } } }}
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.04 } } }}
               >
                 <motion.span variants={lineVariants} className="block">
                   I design
@@ -113,11 +120,14 @@ export function Hero() {
                 className="block overflow-hidden pb-[0.06em]"
                 initial="hidden"
                 animate={ready ? "show" : "hidden"}
-                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } } }}
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } }}
               >
                 <motion.span variants={lineVariants} className="block">
-                  what <em className="serif pr-[0.03em] text-[var(--ink-soft)]">matters</em>
-                  <span className="text-[var(--accent)]">.</span>
+                  what{" "}
+                  <MagneticWord max={7}>
+                    <em className="serif pr-[0.03em] text-[var(--ink-soft)]">matters</em>
+                    <span className="text-[var(--accent)]">.</span>
+                  </MagneticWord>
                 </motion.span>
               </motion.span>
               <motion.span
@@ -125,7 +135,7 @@ export function Hero() {
                 className="block overflow-hidden pb-[0.03em]"
                 initial="hidden"
                 animate={ready ? "show" : "hidden"}
-                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.3 } } }}
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.16 } } }}
               >
                 <motion.span variants={lineVariants} className="block">
                   I build
@@ -136,21 +146,19 @@ export function Hero() {
                 className="block overflow-hidden pb-[0.06em]"
                 initial="hidden"
                 animate={ready ? "show" : "hidden"}
-                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.38 } } }}
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.22 } } }}
               >
                 <motion.span variants={lineVariants} className="block">
-                  what <em className="serif pr-[0.03em] text-[var(--ink-soft)]">works</em>
-                  <span className="text-[var(--accent)]">.</span>
+                  what{" "}
+                  <MagneticWord max={7}>
+                    <em className="serif pr-[0.03em] text-[var(--ink-soft)]">works</em>
+                    <span className="text-[var(--accent)]">.</span>
+                  </MagneticWord>
                 </motion.span>
               </motion.span>
             </h1>
 
-            <motion.div
-              className="mt-8 grid max-w-3xl gap-7 sm:grid-cols-[1fr_auto] sm:items-end"
-              initial={false}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-              transition={{ duration: 0.9, delay: ready ? 0.52 : 0, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <div className="mt-8 grid max-w-3xl gap-7 sm:grid-cols-[1fr_auto] sm:items-end">
               <p className="text-pretty text-[15px] leading-[1.65] text-[var(--ink-soft)] md:text-[16.5px]">
                 {profile.summary}
               </p>
@@ -162,14 +170,9 @@ export function Hero() {
                   Get in touch
                 </Action>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="mt-12 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-5 border-t border-[var(--line)] pt-5 sm:grid-cols-3"
-              initial={false}
-              animate={ready ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: 1, delay: ready ? 0.72 : 0 }}
-            >
+            <div className="mt-12 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-5 border-t border-[var(--line)] pt-5 sm:grid-cols-3">
               <div>
                 <p className="label mb-1.5">Currently</p>
                 <p className="text-[13px] text-[var(--ink-soft)]">Senior Product Designer, Gozade</p>
@@ -182,19 +185,22 @@ export function Hero() {
                 <p className="label mb-1.5">Practice</p>
                 <p className="text-[13px] text-[var(--ink-soft)]">Think / Design / Build</p>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           <motion.div
             className="relative lg:col-span-4"
             initial={false}
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 1.2, delay: ready ? 0.42 : 0, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, delay: ready ? 0.16 : 0, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="relative mx-auto max-w-[420px] lg:ml-auto lg:mr-0">
               <div className="absolute -inset-6 -z-10 rounded-[50%] bg-[var(--accent-wash)] blur-3xl" aria-hidden />
               <Tilt max={3} innerClassName="relative">
-                <div className="edge-highlight relative aspect-[3/4] overflow-hidden rounded-t-[9rem] rounded-b-[1.4rem] border border-[var(--line)] bg-[var(--bg-deep)]">
+                <div
+                  className="portrait-frame edge-highlight relative aspect-[3/4] overflow-hidden rounded-t-[9rem] rounded-b-[1.4rem] border border-[var(--line)] bg-[var(--bg-deep)]"
+                  onMouseMove={onPortraitMove}
+                >
                   <Image
                     src="/profile.jpg"
                     alt="Portrait of Oloyede Micheal"
@@ -205,6 +211,7 @@ export function Hero() {
                     className="object-cover object-[50%_22%] saturate-[0.92]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+                  <div className="portrait-glare pointer-events-none absolute inset-0" aria-hidden />
                   <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
                     <div className="glass rounded-full px-3 py-2">
                       <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/70">Lagos, Nigeria</p>
@@ -269,6 +276,7 @@ export function Hero() {
             <a
               href={`mailto:${profile.email}`}
               className="group flex items-center gap-2 text-[12px] text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+              aria-label={`Email ${profile.email}`}
               data-cursor="Email"
             >
               <span className="hidden sm:block">{profile.email}</span>

@@ -26,6 +26,10 @@ interface UIContextValue {
   setCommandOpen: (open: boolean) => void;
   mobileOpen: boolean;
   setMobileOpen: (open: boolean) => void;
+  recruiterOpen: boolean;
+  setRecruiterOpen: (open: boolean) => void;
+  assistantOpen: boolean;
+  setAssistantOpen: (open: boolean) => void;
   showToast: (message: string) => void;
   copyEmail: () => Promise<void>;
   startProjectTransition: (
@@ -42,6 +46,8 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [commandOpen, setCommandOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [recruiterOpen, setRecruiterOpenState] = useState(false);
+  const [assistantOpen, setAssistantOpenState] = useState(false);
   const [toast, setToast] = useState<{ id: number; message: string } | null>(null);
   const [transition, setTransition] = useState<{
     image: string;
@@ -51,8 +57,28 @@ export function UIProvider({ children }: { children: ReactNode }) {
   } | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [revealing, setRevealing] = useState(false);
+  const [morphing, setMorphing] = useState(false);
+  const [targetRect, setTargetRect] = useState<TransitionRect | null>(null);
   const timer = useRef<number | null>(null);
   const transitionTimers = useRef<number[]>([]);
+
+  const setRecruiterOpen = useCallback((open: boolean) => {
+    setRecruiterOpenState(open);
+    if (open) {
+      setCommandOpen(false);
+      setMobileOpen(false);
+      setAssistantOpenState(false);
+    }
+  }, []);
+
+  const setAssistantOpen = useCallback((open: boolean) => {
+    setAssistantOpenState(open);
+    if (open) {
+      setCommandOpen(false);
+      setMobileOpen(false);
+      setRecruiterOpenState(false);
+    }
+  }, []);
 
   const showToast = useCallback((message: string) => {
     if (timer.current) window.clearTimeout(timer.current);
@@ -93,21 +119,47 @@ export function UIProvider({ children }: { children: ReactNode }) {
       setTransition({ href, image, title, rect });
       setExpanded(false);
       setRevealing(false);
+      setMorphing(false);
+      setTargetRect(null);
       document.body.style.overflow = "hidden";
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => setExpanded(true));
       });
 
+      const cleanup = () => {
+        setTransition(null);
+        setExpanded(false);
+        setRevealing(false);
+        setMorphing(false);
+        setTargetRect(null);
+        document.body.style.overflow = "";
+      };
+
       transitionTimers.current = [
-        window.setTimeout(() => router.push(href), 540),
-        window.setTimeout(() => setRevealing(true), 900),
+        window.setTimeout(() => router.push(href), 260),
+        window.setTimeout(() => window.scrollTo(0, 0), 460),
         window.setTimeout(() => {
-          setTransition(null);
-          setExpanded(false);
-          setRevealing(false);
-          document.body.style.overflow = "";
-        }, 1650),
+          const target = document.querySelector<HTMLElement>("[data-transition-cover]");
+          if (target) {
+            const targetBox = target.getBoundingClientRect();
+            if (targetBox.width > 0 && targetBox.height > 0) {
+              setTargetRect({
+                top: targetBox.top,
+                left: targetBox.left,
+                width: targetBox.width,
+                height: targetBox.height,
+              });
+              setMorphing(true);
+              transitionTimers.current.push(
+                window.setTimeout(() => setRevealing(true), 720),
+              );
+              return;
+            }
+          }
+          setRevealing(true);
+        }, 900),
+        window.setTimeout(cleanup, 2250),
       ];
     },
     [router],
@@ -145,6 +197,10 @@ export function UIProvider({ children }: { children: ReactNode }) {
         setCommandOpen,
         mobileOpen,
         setMobileOpen,
+        recruiterOpen,
+        setRecruiterOpen,
+        assistantOpen,
+        setAssistantOpen,
         showToast,
         copyEmail,
         startProjectTransition,
@@ -162,41 +218,22 @@ export function UIProvider({ children }: { children: ReactNode }) {
             aria-hidden
           >
             <motion.div
+              data-route-veil
               className="fixed overflow-hidden bg-[var(--bg-deep)]"
               initial={false}
-              animate={
-                revealing
-                  ? {
-                      top: 0,
-                      left: 0,
-                      width: "100vw",
-                      height: "100vh",
-                      borderRadius: 0,
-                      clipPath: "inset(0 0 100% 0)",
-                    }
+              animate={{
+                ...(morphing && targetRect
+                  ? targetRect
                   : expanded
-                    ? {
-                        top: 0,
-                        left: 0,
-                        width: "100vw",
-                        height: "100vh",
-                        borderRadius: 0,
-                        clipPath: "inset(0 0 0 0)",
-                      }
-                    : {
-                        top: transition.rect.top,
-                        left: transition.rect.left,
-                        width: transition.rect.width,
-                        height: transition.rect.height,
-                        borderRadius: 12,
-                        clipPath: "inset(0 0 0 0)",
-                      }
-              }
-              transition={
-                revealing
-                  ? { duration: 0.72, ease: [0.76, 0, 0.24, 1] }
-                  : { duration: 0.58, ease: [0.76, 0, 0.24, 1] }
-              }
+                    ? { top: 0, left: 0, width: "100vw", height: "100vh" }
+                    : transition.rect),
+                borderRadius: morphing || expanded ? 0 : 12,
+                opacity: revealing ? 0 : 1,
+              }}
+              transition={{
+                duration: revealing ? 0.4 : morphing ? 0.66 : 0.58,
+                ease: [0.76, 0, 0.24, 1],
+              }}
               style={{ position: "fixed" }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -206,7 +243,11 @@ export function UIProvider({ children }: { children: ReactNode }) {
                 className="h-full w-full object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white md:p-10">
+              <motion.div
+                className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white md:p-10"
+                animate={{ opacity: morphing || revealing ? 0 : 1 }}
+                transition={{ duration: 0.25 }}
+              >
                 <div>
                   <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/55">
                     Opening case study
@@ -218,7 +259,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
                 <span className="hidden font-mono text-[9px] uppercase tracking-[0.14em] text-white/55 sm:block">
                   OM / Portfolio
                 </span>
-              </div>
+              </motion.div>
             </motion.div>
           </motion.div>
         )}

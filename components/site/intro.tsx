@@ -20,7 +20,7 @@ export function Intro() {
       root.classList.remove("om-first");
       setMounted(false);
       root.style.overflow = "";
-    }, 1880);
+    }, 1450);
 
     return () => {
       window.clearTimeout(timer);
@@ -55,7 +55,7 @@ export function Intro() {
           </div>
         </div>
 
-        <p className="intro-word label mt-2" style={{ animationDelay: "0.72s" }}>
+        <p className="intro-word label mt-2" style={{ animationDelay: "0.5s" }}>
           Product Designer · AI Product Engineer
         </p>
 
@@ -65,7 +65,7 @@ export function Intro() {
               {index > 0 && <span className="h-1 w-1 rounded-full bg-[var(--faint)]" />}
               <span
                 className="intro-word font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-soft)] md:text-[11px]"
-                style={{ animationDelay: `${0.9 + index * 0.08}s` }}
+                style={{ animationDelay: `${0.6 + index * 0.06}s` }}
               >
                 {word}
               </span>

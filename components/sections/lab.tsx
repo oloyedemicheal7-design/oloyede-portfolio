@@ -177,7 +177,7 @@ export function LabSection({ full = false }: { full?: boolean }) {
               <span className="serif text-[var(--muted)]">better of me.</span>
             </>
           }
-          description="Experiments, prototypes and products in progress. Some are live. Some are a question I could not leave alone. Each one is labelled honestly."
+          description="Experiments and prototypes in progress. Some are live; each status is labelled honestly."
           action={
             !full ? (
               <Action href="/lab" variant="outline" arrow="right" magnetic={false} className="mt-1">

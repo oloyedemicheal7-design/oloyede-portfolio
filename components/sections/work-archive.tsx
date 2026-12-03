@@ -9,6 +9,7 @@ import { StatusPill } from "@/components/ui/status";
 import { TransitionLink } from "@/components/ui/transition-link";
 import { ImageReveal } from "@/components/ui/image-reveal";
 import { Tilt } from "@/components/ui/tilt";
+import { hasProjectDemo } from "@/lib/demos";
 import { cn } from "@/lib/utils";
 
 const filters = [
@@ -97,6 +98,11 @@ function ArchiveCard({ project, index }: { project: Project; index: number }) {
               {skill}
             </span>
           ))}
+          {hasProjectDemo(project.slug) && (
+            <span className="rounded-full border border-[var(--accent)]/30 bg-[var(--accent-wash)] px-2 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.08em] text-[var(--accent-ink)]">
+              Interactive demo
+            </span>
+          )}
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--line)] pt-3">
           <span className="text-[10.5px] text-[var(--muted)]">{project.role}</span>

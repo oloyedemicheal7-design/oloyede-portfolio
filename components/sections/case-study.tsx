@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProjectImage } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useFocusTrap } from "@/lib/use-focus-trap";
+import { Tilt } from "@/components/ui/tilt";
 import { TransitionLink } from "@/components/ui/transition-link";
 
 export function ReadingProgress() {
@@ -123,6 +124,7 @@ export function ProjectGallery({
   const [index, setIndex] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const lightboxRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
   useFocusTrap(index !== null, lightboxRef, closeRef);
   const reduce = useReducedMotion();
 
@@ -160,33 +162,38 @@ export function ProjectGallery({
     <>
       <div className="gallery-grid" data-columns={columns}>
         {images.map((image, imageIndex) => (
-          <button
+          <Tilt
             key={`${image.src}-${imageIndex}`}
-            type="button"
-            className="gallery-item group relative block overflow-hidden border border-[var(--line)] bg-[var(--bg-deep)] text-left"
+            max={1.6}
+            className="gallery-item"
             data-span={image.span}
-            onClick={() => setIndex(imageIndex)}
-            aria-label={`Open image: ${image.alt}`}
-            data-cursor="Expand"
           >
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                sizes="(max-width: 767px) 100vw, 50vw"
-                className="object-cover object-top"
-              />
-            </div>
-            {image.caption && (
-              <span className="flex items-center justify-between gap-4 border-t border-[var(--line)] bg-[var(--bg)]/85 px-3.5 py-2.5 text-[10.5px] leading-snug text-[var(--muted)] backdrop-blur-md">
-                {image.caption}
-                <span className="shrink-0 font-mono text-[8px] uppercase tracking-[0.1em] text-[var(--faint)]">
-                  Expand
+            <button
+              type="button"
+              className="group relative block w-full overflow-hidden border border-[var(--line)] bg-[var(--bg-deep)] text-left"
+              onClick={() => setIndex(imageIndex)}
+              aria-label={`Open image ${imageIndex + 1} of ${images.length}: ${image.alt}`}
+              data-cursor="Expand"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              {image.caption && (
+                <span className="flex items-center justify-between gap-4 border-t border-[var(--line)] bg-[var(--bg)]/85 px-3.5 py-2.5 text-[10.5px] leading-snug text-[var(--muted)] backdrop-blur-md">
+                  {image.caption}
+                  <span className="shrink-0 font-mono text-[8px] uppercase tracking-[0.1em] text-[var(--faint)]">
+                    Expand
+                  </span>
                 </span>
-              </span>
-            )}
-          </button>
+              )}
+            </button>
+          </Tilt>
         ))}
       </div>
 
@@ -216,8 +223,19 @@ export function ProjectGallery({
               exit={{ opacity: 0, scale: 0.985 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               className="relative z-10 flex max-h-[90vh] w-full max-w-[1400px] flex-col items-center"
+              onTouchStart={(event) => {
+                touchStartX.current = event.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(event) => {
+                if (touchStartX.current === null) return;
+                const delta = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+                touchStartX.current = null;
+                if (Math.abs(delta) < 45) return;
+                if (delta > 0) previous();
+                else next();
+              }}
             >
-              <div className="relative max-h-[80vh] w-full">
+              <div className="relative max-h-[68vh] w-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={images[index].src}
@@ -225,13 +243,38 @@ export function ProjectGallery({
                   className="lightbox-image mx-auto"
                 />
               </div>
-              <div className="mt-4 flex w-full max-w-3xl items-center justify-between gap-4 text-white/70">
+              <div className="mt-3 flex w-full max-w-3xl items-center justify-between gap-4 text-white/70">
                 <p className="text-[11px] leading-relaxed">
                   {images[index].caption ?? images[index].alt}
                 </p>
                 <span className="shrink-0 font-mono text-[9px] tracking-[0.12em]">
                   {String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
                 </span>
+              </div>
+              <div className="no-scrollbar mt-3 flex w-full max-w-3xl gap-1.5 overflow-x-auto">
+                {images.map((image, imageIndex) => (
+                  <button
+                    key={`thumb-${image.src}-${imageIndex}`}
+                    type="button"
+                    onClick={() => setIndex(imageIndex)}
+                    className={cn(
+                      "relative h-10 w-14 shrink-0 overflow-hidden rounded-md border transition-all",
+                      imageIndex === index
+                        ? "border-white ring-1 ring-white/50"
+                        : "border-white/20 opacity-55 hover:opacity-100",
+                    )}
+                    aria-label={`View image ${imageIndex + 1}: ${image.alt}`}
+                    aria-current={imageIndex === index ? "true" : undefined}
+                  >
+                    <Image
+                      src={image.src}
+                      alt=""
+                      fill
+                      sizes="56px"
+                      className="object-cover object-top"
+                    />
+                  </button>
+                ))}
               </div>
               <div className="absolute -top-12 right-0 flex items-center gap-2">
                 <button

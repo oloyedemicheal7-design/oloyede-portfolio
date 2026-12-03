@@ -5,7 +5,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://oloyede-portfolio.v
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const routes = ["", "/work", "/lab", "/resume"].map((path) => ({
+  const routes = ["", "/work", "/lab", "/resume", "/recruiter"].map((path) => ({
     url: `${siteUrl}${path}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

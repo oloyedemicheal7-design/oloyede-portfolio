@@ -8,6 +8,8 @@ import {
   Command,
   Download,
   FileText,
+  Briefcase,
+  MessageSquare,
   Linkedin,
   Mail,
   Menu,
@@ -32,7 +34,7 @@ export function Nav() {
   const navRef = useRef<HTMLDivElement>(null);
   const mobileRef = useRef<HTMLDivElement>(null);
   const mobileCloseRef = useRef<HTMLButtonElement>(null);
-  const { commandOpen, setCommandOpen, mobileOpen, setMobileOpen, copyEmail } = useUI();
+  const { commandOpen, setCommandOpen, mobileOpen, setMobileOpen, copyEmail, setRecruiterOpen, setAssistantOpen } = useUI();
   useFocusTrap(mobileOpen, mobileRef, mobileCloseRef);
   const { theme, toggleTheme } = useTheme();
   const { scrollTo } = useSmoothScroll();
@@ -132,7 +134,7 @@ export function Nav() {
           ref={navRef}
           onMouseMove={onSheen}
           className={cn(
-            "nav-shell group/nav pointer-events-auto relative flex w-full max-w-[1420px] items-center justify-between rounded-full border border-[var(--glass-edge)] px-3 backdrop-blur-2xl transition-[max-width,padding,background-color,box-shadow] duration-500 ease-out md:px-4",
+            "nav-shell group/nav pointer-events-auto relative flex w-full max-w-[1420px] items-center justify-between rounded-full border border-[var(--glass-edge)] px-3 backdrop-blur-xl transition-[max-width,padding,background-color,box-shadow] md:backdrop-blur-2xl duration-500 ease-out md:px-4",
             scrolled
               ? "max-w-[1180px] bg-[var(--glass-deep)] py-2 shadow-[0_18px_60px_var(--glass-shadow)]"
               : "bg-[var(--glass)] py-2.5 shadow-[0_10px_40px_rgba(0,0,0,0.06)]",
@@ -155,7 +157,6 @@ export function Nav() {
             <Link
               href="/"
               className="relative flex items-center gap-2.5 rounded-full py-1 pl-2 pr-3"
-              aria-label="Oloyede Micheal — home"
               data-cursor="Home"
             >
               <span className="display text-[22px] tracking-[-0.08em]">
@@ -171,6 +172,20 @@ export function Nav() {
             <div className="pointer-events-none absolute left-0 top-full pt-3 opacity-0 transition-all duration-300 group-hover/mono:pointer-events-auto group-hover/mono:opacity-100 group-focus-within/mono:pointer-events-auto group-focus-within/mono:opacity-100">
               <div className="glass-panel w-60 rounded-2xl p-2">
                 <p className="label px-2.5 pb-1.5 pt-1.5">Quick access</p>
+                <button
+                  type="button"
+                  onClick={() => setRecruiterOpen(true)}
+                  className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] text-[var(--ink-soft)] transition-colors hover:bg-[var(--ink)]/[0.06] hover:text-[var(--ink)]"
+                >
+                  <Briefcase size={14} /> Recruiter mode
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAssistantOpen(true)}
+                  className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[12px] text-[var(--ink-soft)] transition-colors hover:bg-[var(--ink)]/[0.06] hover:text-[var(--ink)]"
+                >
+                  <MessageSquare size={14} /> Ask my portfolio
+                </button>
                 <Link
                   href="/resume"
                   className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12px] text-[var(--ink-soft)] transition-colors hover:bg-[var(--ink)]/[0.06] hover:text-[var(--ink)]"
